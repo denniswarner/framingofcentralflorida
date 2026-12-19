@@ -389,6 +389,9 @@
         align-items: flex-end;
         gap: 12px;
       }
+      .caption-actions form {
+        margin: 0;
+      }
       .choose-btn {
         display: inline-flex;
         align-items: center;
@@ -396,6 +399,8 @@
         background: var(--fg);
         color: var(--bg);
         padding: 12px 28px;
+        border: 0;
+        cursor: pointer;
         font-family: "Cinzel", Georgia, serif;
         font-weight: 600;
         font-size: 0.76rem;
@@ -406,6 +411,19 @@
       }
       .choose-btn:hover {
         background: var(--accent-deep);
+      }
+      .choose-btn[disabled] {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .sent-note {
+        margin: 0 0 18px;
+        padding: 13px 18px;
+        background: var(--accent);
+        color: var(--fg);
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
       }
 
       /* ---- Prototype links ---- */
@@ -498,12 +516,12 @@
         <div class="howto">
           <h2>How to choose</h2>
           <p>
-            Found one you like? Click <strong>&ldquo;Choose this option&rdquo;</strong>
-            beneath it — that opens a pre-filled email, so you just press send.
-            Feel free to mix and match or note anything you'd change.
+            Found one you like? Just click <strong>&ldquo;Choose this option&rdquo;</strong>
+            beneath it and your pick is sent straight to us — no email app, no
+            account, nothing to install. Feel free to note anything you'd change.
           </p>
           <p class="contact">
-            Prefer to write directly? Email
+            Prefer to write instead? Email
             <a href="mailto:mammoth.dennis@gmail.com">mammoth.dennis@gmail.com</a>
           </p>
         </div>
@@ -819,36 +837,71 @@
     </main>
 
     <script>
-      // Build a "Choose this option" email button under each mockup.
-      // The pick goes straight to Dennis, pre-filled; the client just hits send.
+      // Each "Choose this option" button posts the pick to FormSubmit, which
+      // forwards it to Dennis by email. The client's own email app never opens.
       (function () {
         var TO = "mammoth.dennis@gmail.com";
+        var ENDPOINT = "https://formsubmit.co/" + TO;
+
+        function hidden(form, name, value) {
+          var i = document.createElement("input");
+          i.type = "hidden";
+          i.name = name;
+          i.value = value;
+          form.appendChild(i);
+        }
+
         document.querySelectorAll(".hero-mock").forEach(function (card) {
           var tag = card.querySelector(".opt-tag");
           var viewFull = card.querySelector(".view-full");
           if (!tag || !viewFull) return;
           var label = tag.textContent.replace(/\s+/g, " ").trim();
-          var subject = "Design pick: " + label;
-          var body =
-            "Hi Dennis,\n\nMy pick for the homepage hero is:\n" +
-            label +
-            "\n\nThanks!";
+
           var actions = document.createElement("div");
           actions.className = "caption-actions";
           viewFull.parentNode.insertBefore(actions, viewFull);
-          var btn = document.createElement("a");
+
+          var form = document.createElement("form");
+          form.method = "POST";
+          form.action = ENDPOINT;
+          hidden(form, "Design pick", label);
+          hidden(form, "_subject", "Design pick: " + label);
+          hidden(form, "_captcha", "false");
+          hidden(form, "_template", "table");
+          // Return the client to this page with a success banner, on any domain.
+          hidden(
+            form,
+            "_next",
+            location.origin + location.pathname + "?sent=" + encodeURIComponent(label)
+          );
+
+          var btn = document.createElement("button");
+          btn.type = "submit";
           btn.className = "choose-btn";
-          btn.href =
-            "mailto:" +
-            TO +
-            "?subject=" +
-            encodeURIComponent(subject) +
-            "&body=" +
-            encodeURIComponent(body);
           btn.textContent = "Choose this option";
-          actions.appendChild(btn);
+          form.appendChild(btn);
+          // Guard against a double-click sending twice.
+          form.addEventListener("submit", function () {
+            btn.disabled = true;
+            btn.textContent = "Sending…";
+          });
+
+          actions.appendChild(form);
           actions.appendChild(viewFull);
         });
+
+        // Show a confirmation after FormSubmit redirects back here.
+        var sent = new URLSearchParams(location.search).get("sent");
+        if (sent) {
+          var howto = document.querySelector(".howto");
+          if (howto) {
+            var note = document.createElement("p");
+            note.className = "sent-note";
+            note.textContent =
+              "✓ Thanks — your pick (" + sent + ") was sent to Dennis.";
+            howto.insertBefore(note, howto.firstChild);
+          }
+        }
       })();
     </script>
 
