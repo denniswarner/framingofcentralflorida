@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Find Us Treatment Lab</title>
+    <style>
+      :root {
+        --bg: #fff6e9;
+        --fg: #0a171d;
+        --primary: #003f47;
+        --accent: #ffbd76;
+        --border: color-mix(in srgb, var(--fg) 16%, var(--bg));
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Inter", "Segoe UI", Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+
+      .lab-shell {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1.25rem 3rem;
+      }
+
+      .lab-header {
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.85rem;
+      }
+
+      .lab-header h1 {
+        margin: 0;
+        font-size: clamp(1.3rem, 2vw, 1.8rem);
+        letter-spacing: 0.03em;
+      }
+
+      .lab-header p {
+        margin: 0.5rem 0 0;
+        font-size: 0.95rem;
+        max-width: 75ch;
+      }
+
+      .treatment {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--border);
+        background: color-mix(in srgb, white 36%, var(--bg));
+      }
+
+      .panel {
+        padding: 1.45rem 1.3rem 1.35rem;
+        min-height: 170px;
+      }
+
+      .panel + .panel {
+        border-left: 1px solid var(--border);
+      }
+
+      .label {
+        margin: 0 0 0.6rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: color-mix(in srgb, var(--fg) 78%, var(--accent));
+      }
+
+      .stack {
+        display: grid;
+        gap: 0.3rem;
+      }
+
+      .line {
+        margin: 0;
+        font-size: 1.36rem;
+        line-height: 1.28;
+      }
+
+      .line-sm {
+        margin: 0;
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .inline-link {
+        color: color-mix(in srgb, var(--fg) 72%, #8f0f1f);
+        text-underline-offset: 0.18em;
+        text-decoration-thickness: 1.5px;
+      }
+
+      .inline-link:hover,
+      .inline-link:focus-visible {
+        color: #8f0f1f;
+      }
+
+      .call-link {
+        font-size: 1.7rem;
+        line-height: 1.1;
+        color: color-mix(in srgb, var(--fg) 72%, #8f0f1f);
+      }
+
+      .utility {
+        margin-top: 1rem;
+        font-size: 0.88rem;
+        color: color-mix(in srgb, var(--fg) 70%, white);
+      }
+
+      @media (max-width: 900px) {
+        .treatment {
+          grid-template-columns: 1fr;
+        }
+
+        .panel + .panel {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="lab-shell">
+      <header class="lab-header">
+        <h1>Find Us Treatment Preview</h1>
+        <p>
+          Standalone design-lab mock only. This is not wired into any Astro page
+          or component.
+        </p>
+      </header>
+
+      <section class="treatment" aria-label="Location, hours, and phone treatment">
+        <article class="panel">
+          <p class="label">Find Us</p>
+          <div class="stack">
+            <p class="line">1820 N. Orange Ave</p>
+            <p class="line-sm">Orlando, FL 32804</p>
+            <p class="line-sm">
+              <a
+                class="inline-link"
+                href="https://www.google.com/maps/search/?api=1&query=Framing+of+Central+Florida%2C+1820+N+Orange+Ave%2C+Orlando%2C+FL+32804"
+              >
+                Get directions
+              </a>
+            </p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="label">Hours</p>
+          <div class="stack">
+            <p class="line-sm">Mon to Fri: 10 AM to 6 PM</p>
+            <p class="line-sm">Sat: 10 AM to 4 PM</p>
+            <p class="line-sm">Sun: Closed</p>
+          </div>
+        </article>
+
+        <article class="panel">
+          <p class="label">Call</p>
+          <div class="stack">
+            <p class="line-sm">
+              <a class="call-link" href="tel:+14078948644">(407) 894-8644</a>
+            </p>
+            <p class="line-sm">Questions, quotes, and drop-off timing.</p>
+          </div>
+        </article>
+      </section>
+
+      <p class="utility">
+        Preview path: <code>/design-lab/find-us-lab.html</code>
+      </p>
+    </main>
+  </body>
+</html>

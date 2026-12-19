@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Homepage Full Context — Find Us Above Footer</title>
+    <style>
+      :root {
+        /* Match tokens from src/styles/global.css (art deco theme). */
+        --bg: #f4ecd8; /* background token */
+        --fg: #0c0b08; /* foreground token */
+        --accent: #b89456;
+        --accent-deep: #806232;
+        --border: #b89456;
+
+        --link: #806232;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+
+      a {
+        color: inherit;
+      }
+
+      .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .site-header {
+        border-bottom: 1px solid var(--border);
+        background: color-mix(in srgb, var(--bg) 92%, white);
+      }
+
+      .header-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .brand {
+        font-size: 1.05rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .nav {
+        display: flex;
+        gap: 16px;
+        font-size: 0.82rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+      }
+
+      .hero {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .hero-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 54px 16px 42px;
+        text-align: center;
+      }
+
+      .hero-kicker {
+        margin: 0;
+        font-size: 0.78rem;
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+      }
+
+      .hero-title {
+        margin: 18px 0 0;
+        font-size: clamp(2.2rem, 6vw, 4rem);
+        line-height: 1.04;
+        letter-spacing: 0.06em;
+      }
+
+      .hero-copy {
+        margin: 20px auto 0;
+        max-width: 62ch;
+        line-height: 1.5;
+        font-size: 1.05rem;
+      }
+
+      .hero-findus-wrap {
+        margin: 26px auto 0;
+        max-width: 840px;
+      }
+
+      .section {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-inner {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 56px 16px;
+        text-align: center;
+      }
+
+      .section-title {
+        margin: 0;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        letter-spacing: 0.05em;
+      }
+
+      .section-copy {
+        margin: 16px auto 0;
+        max-width: 66ch;
+        line-height: 1.55;
+      }
+
+      .band {
+        background: var(--fg);
+        color: var(--bg);
+        padding: 56px 16px;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .mark-wrap {
+        color: var(--accent);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+        margin-bottom: 4px;
+      }
+
+      .hline {
+        height: 1px;
+        width: 80px;
+        background: currentColor;
+        opacity: 0.9;
+      }
+
+      .mark {
+        width: 34px;
+        height: 34px;
+      }
+
+      h1 {
+        margin: 14px 0 0;
+        font-size: clamp(1.8rem, 3.3vw, 2.6rem);
+        line-height: 1.05;
+        letter-spacing: 0.06em;
+        font-weight: 600;
+      }
+
+      .accent-word {
+        color: var(--accent);
+        display: inline-block;
+      }
+
+      .address {
+        margin-top: 18px;
+        font-size: 1.02rem;
+        opacity: 0.92;
+      }
+
+      .treatment {
+        margin: 28px auto 0;
+        max-width: 840px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+      }
+
+      .panel {
+        padding: 22px 20px 20px;
+        min-height: 162px;
+        text-align: left;
+      }
+
+      .panel + .panel {
+        border-left: 1px solid var(--border);
+      }
+
+      .label {
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.22em;
+        font-weight: 800;
+        color: var(--accent-deep);
+        margin: 0 0 14px;
+      }
+
+      .big-line {
+        margin: 0;
+        font-size: 1.25rem;
+        line-height: 1.25;
+        font-weight: 600;
+      }
+
+      .small-line {
+        margin: 6px 0 0;
+        font-size: 0.98rem;
+        line-height: 1.35;
+        opacity: 0.95;
+      }
+
+      .link {
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 0.18em;
+      }
+
+      .call-link {
+        font-size: 1.45rem;
+        line-height: 1.05;
+        font-weight: 700;
+      }
+
+      .cta-wrap {
+        margin-top: 26px;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px 42px;
+        background: var(--accent);
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 700;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 0.88rem;
+      }
+
+      .site-footer {
+        margin-top: auto;
+        background: color-mix(in srgb, var(--fg) 90%, black);
+        color: var(--bg);
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 28px 16px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px 18px;
+        font-size: 0.9rem;
+        opacity: 0.92;
+      }
+
+      @media (max-width: 860px) {
+        .header-inner {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .treatment {
+          grid-template-columns: 1fr;
+        }
+
+        .panel + .panel {
+          border-left: 0;
+          border-top: 1px solid var(--border);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="site-header">
+        <div class="header-inner">
+          <div class="brand">Framing of Central Florida</div>
+          <nav class="nav" aria-label="Mock site navigation">
+            <span>Home</span>
+            <span>About</span>
+            <span>Styles</span>
+            <span>Gallery</span>
+            <span>Contact</span>
+          </nav>
+        </div>
+      </header>
+
+      <section class="hero" aria-label="Homepage hero context">
+        <div class="hero-inner">
+          <p class="hero-kicker">Custom Framing · Museum Quality</p>
+          <h1 class="hero-title">CRAFTED WITH CARE</h1>
+          <p class="hero-copy">
+            Boutique custom framing for art, photography, and memorabilia.
+            Archival materials, museum-quality craftsmanship, and patient
+            attention for every piece.
+          </p>
+
+          <div class="hero-findus-wrap">
+            <section class="treatment" aria-label="Find Us / Hours / Call above the fold">
+              <article class="panel">
+                <p class="label">Find Us</p>
+                <p class="big-line">1820 N. Orange Ave</p>
+                <p class="small-line">Orlando, FL 32804</p>
+                <p class="small-line">
+                  <a
+                    class="link"
+                    href="https://www.google.com/maps/search/?api=1&query=Framing+of+Central+Florida%2C+1820+N+Orange+Ave%2C+Orlando%2C+FL+32804"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Get directions
+                  </a>
+                </p>
+              </article>
+
+              <article class="panel">
+                <p class="label">Hours</p>
+                <p class="small-line">Mon–Fri 10 AM–5 PM</p>
+                <p class="small-line">Sat 10 AM–3 PM</p>
+                <p class="small-line" style="opacity: 0.75;">Sun: closed</p>
+              </article>
+
+              <article class="panel">
+                <p class="label">Call</p>
+                <p class="small-line call-link">
+                  <a class="link" href="tel:+14078948644">(407) 894-8644</a>
+                </p>
+                <p class="small-line" style="margin-top: 10px;">
+                  Questions, quotes, and drop-off timing.
+                </p>
+              </article>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Homepage middle section context">
+        <div class="section-inner">
+          <h2 class="section-title">PERSONALIZATION · CRAFTSMANSHIP · PRESERVATION</h2>
+          <p class="section-copy">
+            This is simplified homepage context so you can evaluate placement.
+            The full production page has additional components and ornaments.
+          </p>
+        </div>
+      </section>
+
+      <section class="band" aria-label="Homepage find us treatment above footer">
+        <div class="container">
+          <div class="mark-wrap">
+            <span class="hline" aria-hidden="true"></span>
+            <!-- Simple mark icon for the mock (standalone; not using Astro components). -->
+            <svg class="mark" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" aria-hidden="true">
+              <path d="M16 28 L8 8" />
+              <path d="M16 28 L12 6" />
+              <path d="M16 28 L16 4" />
+              <path d="M16 28 L20 6" />
+              <path d="M16 28 L24 8" />
+              <line x1="3" y1="28" x2="29" y2="28" />
+              <line x1="5" y1="30" x2="27" y2="30" />
+              <circle cx="16" cy="28" r="1.5" fill="currentColor" stroke="none" />
+            </svg>
+            <span class="hline" aria-hidden="true"></span>
+          </div>
+
+          <h1>
+            COME IN FOR A
+            <br />
+            <span class="accent-word">FREE CONSULTATION</span>
+          </h1>
+
+          <p class="address">
+            1820 N. Orange Ave · Orlando, FL 32804
+          </p>
+
+          <div class="cta-wrap">
+            <a class="cta" href="https://www.google.com/maps/search/?api=1&query=Framing+of+Central+Florida%2C+1820+N+Orange+Ave%2C+Orlando%2C+FL+32804" target="_blank" rel="noopener noreferrer">
+              Visit Our Shop
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="site-footer" aria-label="Homepage footer context">
+        <div class="footer-inner">
+          <span>Framing of Central Florida</span>
+          <span>1820 N. Orange Ave, Orlando, FL 32804</span>
+          <span>(407) 894-8644</span>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
+

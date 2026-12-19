@@ -1,0 +1,915 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Design Review — Framing of Central Florida</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        /* Art Deco theme — matches the live site (src/styles/global.css). */
+        --bg: #f4ecd8;
+        --fg: #0c0b08;
+        --card: #faf3e1;
+        --muted-fg: #5a4f36;
+        --accent: #b89456;
+        --accent-deep: #806232;
+        --border: #b89456;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+        font-size: 1.18rem;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .wrap {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* ---- Header ---- */
+      .masthead {
+        text-align: center;
+        padding: 56px 20px 40px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        margin: 0;
+      }
+
+      .masthead h1 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2rem, 5vw, 3.1rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        margin: 18px 0 0;
+        line-height: 1.1;
+      }
+
+      .masthead .lede {
+        max-width: 60ch;
+        margin: 16px auto 0;
+        color: var(--muted-fg);
+      }
+
+      .rule {
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+        color: var(--accent);
+        margin-top: 22px;
+      }
+      .rule::before,
+      .rule::after {
+        content: "";
+        width: 54px;
+        height: 1px;
+        background: currentColor;
+      }
+      .rule span {
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+      }
+
+      /* ---- How to choose callout ---- */
+      .howto {
+        margin: 36px auto 0;
+        max-width: 760px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 24px 26px;
+        text-align: center;
+      }
+      .howto h2 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.05rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+      .howto p {
+        margin: 6px 0 0;
+      }
+      .howto .contact {
+        margin-top: 16px;
+        font-size: 1.05rem;
+      }
+      .howto a {
+        color: var(--accent-deep);
+        font-weight: 500;
+      }
+
+      /* ---- Sections ---- */
+      section {
+        padding: 56px 0 10px;
+      }
+      .section-head {
+        text-align: center;
+        margin-bottom: 36px;
+      }
+      .section-head .kicker {
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.74rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        margin: 0;
+      }
+      .section-head h2 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(1.5rem, 3vw, 2.1rem);
+        letter-spacing: 0.06em;
+        margin: 10px 0 0;
+      }
+      .section-head p {
+        max-width: 64ch;
+        margin: 12px auto 0;
+        color: var(--muted-fg);
+      }
+
+      /* ---- Hero-in-context mockups ---- */
+      .mock-stack {
+        display: grid;
+        gap: 48px;
+      }
+      .hero-mock {
+        border: 1px solid var(--border);
+        background: var(--card);
+      }
+      .hero-shot {
+        position: relative;
+        min-height: clamp(400px, 52vw, 560px);
+        background-size: cover;
+        background-position: center;
+        display: grid;
+        place-items: center;
+        text-align: center;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+            ellipse at center,
+            rgba(12, 11, 8, 0.44) 0%,
+            rgba(12, 11, 8, 0.3) 60%,
+            rgba(12, 11, 8, 0.2) 100%
+          ),
+          linear-gradient(to bottom, rgba(12, 11, 8, 0.1), rgba(12, 11, 8, 0.42));
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        color: #fdf7ea;
+        padding: clamp(2rem, 5vw, 3.5rem);
+        max-width: 640px;
+        text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55);
+      }
+      .hero-kicker {
+        margin: 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.78rem;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: #efd39b;
+      }
+      .hero-headline {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2.4rem, 6vw, 4rem);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        line-height: 1.08;
+        margin: 20px 0 0;
+        text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
+      }
+      .hero-sub {
+        margin: 20px auto 0;
+        max-width: 42ch;
+        font-size: 1.12rem;
+        font-style: italic;
+        line-height: 1.55;
+        color: #f4ead6;
+      }
+      .hero-ctas {
+        margin-top: 30px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 18px;
+        justify-content: center;
+        align-items: center;
+      }
+      .hero-cta {
+        background: #f4ecd8;
+        color: #0c0b08;
+        text-shadow: none;
+        padding: 13px 34px;
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .hero-cta-ghost {
+        color: #fdf7ea;
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 500;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .hero-phone {
+        margin: 26px 0 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.74rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #d9c7a6;
+      }
+
+      /* ---- Split layout: image left, content right ---- */
+      .hero-split {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: clamp(380px, 46vw, 520px);
+      }
+      .hero-split-img {
+        background-size: cover;
+        background-position: center;
+        min-height: 260px;
+      }
+      .hero-split-copy {
+        background: var(--card);
+        color: var(--fg);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: clamp(2rem, 4vw, 3.4rem);
+      }
+      .s-kicker {
+        margin: 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.76rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+      }
+      .s-headline {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: clamp(2rem, 4vw, 3.1rem);
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+        line-height: 1.1;
+        margin: 16px 0 0;
+      }
+      .s-sub {
+        margin: 18px 0 0;
+        max-width: 40ch;
+        font-size: 1.08rem;
+        font-style: italic;
+        line-height: 1.55;
+        color: var(--muted-fg);
+      }
+      .s-ctas {
+        margin-top: 26px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        align-items: center;
+      }
+      .s-cta {
+        background: var(--fg);
+        color: var(--bg);
+        padding: 13px 32px;
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+      }
+      .s-cta-ghost {
+        color: var(--fg);
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 500;
+        font-size: 0.78rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: underline;
+        text-underline-offset: 0.25em;
+      }
+      .s-phone {
+        margin: 24px 0 0;
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: var(--muted-fg);
+      }
+      @media (max-width: 760px) {
+        .hero-split {
+          grid-template-columns: 1fr;
+        }
+        .hero-split-img {
+          order: -1;
+          min-height: 240px;
+        }
+      }
+
+      /* caption below each mockup */
+      .mock-caption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 10px 20px;
+        padding: 20px 24px 22px;
+        border-top: 1px solid var(--border);
+      }
+      .mock-caption h4 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.25rem;
+        letter-spacing: 0.03em;
+        margin: 6px 0 0;
+      }
+      .mock-desc {
+        margin: 6px 0 0;
+        color: var(--muted-fg);
+        max-width: 60ch;
+      }
+      .opt-tag {
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.72rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--accent-deep);
+        margin: 0;
+      }
+      .view-full {
+        display: inline-block;
+        font-size: 0.95rem;
+        letter-spacing: 0.04em;
+        color: var(--accent-deep);
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+        white-space: nowrap;
+      }
+      .caption-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 12px;
+      }
+      .caption-actions form {
+        margin: 0;
+      }
+      .choose-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--fg);
+        color: var(--bg);
+        padding: 12px 28px;
+        border: 0;
+        cursor: pointer;
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 0.76rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .choose-btn:hover {
+        background: var(--accent-deep);
+      }
+      .choose-btn[disabled] {
+        opacity: 0.6;
+        cursor: default;
+      }
+      .sent-note {
+        margin: 0 0 18px;
+        padding: 13px 18px;
+        background: var(--accent);
+        color: var(--fg);
+        font-family: "Cinzel", Georgia, serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.06em;
+      }
+
+      /* ---- Prototype links ---- */
+      .proto-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+      }
+      .proto {
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 26px 26px 28px;
+        display: flex;
+        flex-direction: column;
+      }
+      .proto h3 {
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 1.2rem;
+        letter-spacing: 0.03em;
+        margin: 10px 0 0;
+      }
+      .proto p {
+        margin: 10px 0 0;
+        color: var(--muted-fg);
+      }
+      .proto .spacer {
+        flex: 1;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-start;
+        margin-top: 20px;
+        padding: 12px 30px;
+        background: var(--accent);
+        color: var(--fg);
+        text-decoration: none;
+        font-family: "Cinzel", Georgia, serif;
+        font-weight: 600;
+        font-size: 0.8rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .btn:hover {
+        background: var(--accent-deep);
+        color: var(--bg);
+      }
+
+      /* ---- Footer ---- */
+      footer {
+        margin-top: 60px;
+        border-top: 1px solid var(--border);
+        padding: 28px 20px 48px;
+        text-align: center;
+        color: var(--muted-fg);
+        font-size: 1rem;
+      }
+      footer a {
+        color: var(--accent-deep);
+      }
+
+      @media (max-width: 760px) {
+        .proto-grid {
+          grid-template-columns: 1fr;
+        }
+        .mock-caption {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .caption-actions {
+          align-items: flex-start;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap">
+        <p class="brand">Framing of Central Florida</p>
+        <h1>Design Review</h1>
+        <p class="lede">
+          A few directions for the new website, gathered in one place. Take a
+          look through the options below and let us know which you like best —
+          there's nothing to sign up for.
+        </p>
+        <div class="rule"><span>&#10022;</span></div>
+
+        <div class="howto">
+          <h2>How to choose</h2>
+          <p>
+            Found one you like? Just click <strong>&ldquo;Choose this option&rdquo;</strong>
+            beneath it and your pick is sent straight to us — no email app, no
+            account, nothing to install. Feel free to note anything you'd change.
+          </p>
+          <p class="contact">
+            Prefer to write instead? Email
+            <a href="mailto:mammoth.dennis@gmail.com">mammoth.dennis@gmail.com</a>
+          </p>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Look & feel -->
+      <section id="look-and-feel">
+        <div class="section-head">
+          <p class="kicker">Part One</p>
+          <h2>Hero — Full-Width Image</h2>
+          <p>
+            The full homepage hero with the headline and buttons set over a
+            full-width background photo. The copy stays the same each time;
+            what you're choosing is the mood the photo sets. Open any image on
+            its own with the link beneath it.
+          </p>
+        </div>
+
+        <div class="mock-stack">
+          <article class="hero-mock">
+            <div class="hero-shot" style="background-image: url('option-1.png');">
+              <div class="hero-scrim"></div>
+              <div class="hero-content">
+                <p class="hero-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="hero-headline">Crafted With Care</h3>
+                <p class="hero-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials, museum-quality craftsmanship, and the
+                  patient attention every piece deserves.
+                </p>
+                <div class="hero-ctas">
+                  <span class="hero-cta">Visit Our Shop</span>
+                  <span class="hero-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="hero-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Option 1 &middot; Bright &amp; Welcoming</p>
+                <p class="mock-desc">
+                  An airy, sunlit studio — warm woods and a relaxed gallery
+                  wall. Approachable and inviting.
+                </p>
+              </div>
+              <a class="view-full" href="option-1.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hero-mock">
+            <div class="hero-shot" style="background-image: url('option-2.png');">
+              <div class="hero-scrim"></div>
+              <div class="hero-content">
+                <p class="hero-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="hero-headline">Crafted With Care</h3>
+                <p class="hero-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials, museum-quality craftsmanship, and the
+                  patient attention every piece deserves.
+                </p>
+                <div class="hero-ctas">
+                  <span class="hero-cta">Visit Our Shop</span>
+                  <span class="hero-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="hero-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Option 2 &middot; Classic Salon</p>
+                <p class="mock-desc">
+                  Deep, dramatic walls with a dense, floor-to-ceiling gallery
+                  hang. Timeless and gallery-grade.
+                </p>
+              </div>
+              <a class="view-full" href="option-2.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hero-mock">
+            <div class="hero-shot" style="background-image: url('option-3.png');">
+              <div class="hero-scrim"></div>
+              <div class="hero-content">
+                <p class="hero-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="hero-headline">Crafted With Care</h3>
+                <p class="hero-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials, museum-quality craftsmanship, and the
+                  patient attention every piece deserves.
+                </p>
+                <div class="hero-ctas">
+                  <span class="hero-cta">Visit Our Shop</span>
+                  <span class="hero-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="hero-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Option 3 &middot; Memorabilia Focus</p>
+                <p class="mock-desc">
+                  A bright shop scene with framed jerseys and keepsakes — great
+                  for showing off custom memorabilia work.
+                </p>
+              </div>
+              <a class="view-full" href="option-3.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hero-mock">
+            <div class="hero-shot" style="background-image: url('option-4.png');">
+              <div class="hero-scrim"></div>
+              <div class="hero-content">
+                <p class="hero-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="hero-headline">Crafted With Care</h3>
+                <p class="hero-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials, museum-quality craftsmanship, and the
+                  patient attention every piece deserves.
+                </p>
+                <div class="hero-ctas">
+                  <span class="hero-cta">Visit Our Shop</span>
+                  <span class="hero-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="hero-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Option 4 &middot; Moody &amp; Eclectic</p>
+                <p class="mock-desc">
+                  Dark, cozy walls mixing fine art with jerseys and keepsakes.
+                  Characterful and collector-minded.
+                </p>
+              </div>
+              <a class="view-full" href="option-4.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Hero: split layout -->
+      <section id="hero-split">
+        <div class="section-head">
+          <p class="kicker">Part Two</p>
+          <h2>Hero — Split Layout</h2>
+          <p>
+            The same hero and the same four photos, arranged differently: the
+            image sits on the left and the headline, copy, and buttons on a
+            clean panel to the right. A calmer, more editorial feel than the
+            full-width photo above.
+          </p>
+        </div>
+
+        <div class="mock-stack">
+          <article class="hero-mock">
+            <div class="hero-split">
+              <div class="hero-split-img" style="background-image: url('option-1.png');"></div>
+              <div class="hero-split-copy">
+                <p class="s-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="s-headline">Crafted With Care</h3>
+                <p class="s-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials and museum-quality craftsmanship.
+                </p>
+                <div class="s-ctas">
+                  <span class="s-cta">Visit Our Shop</span>
+                  <span class="s-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="s-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Split &middot; Option 1 &middot; Bright &amp; Welcoming</p>
+                <p class="mock-desc">
+                  An airy, sunlit studio — warm woods and a relaxed gallery
+                  wall. Approachable and inviting.
+                </p>
+              </div>
+              <a class="view-full" href="option-1.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hero-mock">
+            <div class="hero-split">
+              <div class="hero-split-img" style="background-image: url('option-2.png');"></div>
+              <div class="hero-split-copy">
+                <p class="s-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="s-headline">Crafted With Care</h3>
+                <p class="s-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials and museum-quality craftsmanship.
+                </p>
+                <div class="s-ctas">
+                  <span class="s-cta">Visit Our Shop</span>
+                  <span class="s-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="s-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Split &middot; Option 2 &middot; Classic Salon</p>
+                <p class="mock-desc">
+                  Deep, dramatic walls with a dense, floor-to-ceiling gallery
+                  hang. Timeless and gallery-grade.
+                </p>
+              </div>
+              <a class="view-full" href="option-2.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hero-mock">
+            <div class="hero-split">
+              <div class="hero-split-img" style="background-image: url('option-3.png');"></div>
+              <div class="hero-split-copy">
+                <p class="s-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="s-headline">Crafted With Care</h3>
+                <p class="s-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials and museum-quality craftsmanship.
+                </p>
+                <div class="s-ctas">
+                  <span class="s-cta">Visit Our Shop</span>
+                  <span class="s-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="s-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Split &middot; Option 3 &middot; Memorabilia Focus</p>
+                <p class="mock-desc">
+                  A bright shop scene with framed jerseys and keepsakes — great
+                  for showing off custom memorabilia work.
+                </p>
+              </div>
+              <a class="view-full" href="option-3.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+
+          <article class="hero-mock">
+            <div class="hero-split">
+              <div class="hero-split-img" style="background-image: url('option-4.png');"></div>
+              <div class="hero-split-copy">
+                <p class="s-kicker">Custom Framing &middot; Museum Quality</p>
+                <h3 class="s-headline">Crafted With Care</h3>
+                <p class="s-sub">
+                  Boutique custom framing for art, photography, and memorabilia.
+                  Archival materials and museum-quality craftsmanship.
+                </p>
+                <div class="s-ctas">
+                  <span class="s-cta">Visit Our Shop</span>
+                  <span class="s-cta-ghost">View our work &rarr;</span>
+                </div>
+                <p class="s-phone">Questions? Call (407) 894-8644</p>
+              </div>
+            </div>
+            <div class="mock-caption">
+              <div>
+                <p class="opt-tag">Split &middot; Option 4 &middot; Moody &amp; Eclectic</p>
+                <p class="mock-desc">
+                  Dark, cozy walls mixing fine art with jerseys and keepsakes.
+                  Characterful and collector-minded.
+                </p>
+              </div>
+              <a class="view-full" href="option-4.png" target="_blank" rel="noopener">View image full size &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Live layout prototypes -->
+      <section id="layouts">
+        <div class="section-head">
+          <p class="kicker">Part Three</p>
+          <h2>&ldquo;Find Us&rdquo; Layout Options</h2>
+          <p>
+            Two working versions of the address, hours, and phone section. These
+            are live pages — they open in a new tab so you can see exactly how
+            they'll look and behave.
+          </p>
+        </div>
+
+        <div class="proto-grid">
+          <article class="proto">
+            <p class="opt-tag">Layout A</p>
+            <h3>In Homepage Context</h3>
+            <p>
+              The &ldquo;Find Us&rdquo; panel shown within a full homepage, in
+              the site's cream-and-gold Art Deco style, so you can judge it in
+              place.
+            </p>
+            <div class="spacer"></div>
+            <a class="btn" href="../design-lab/homepage-find-us-context.html" target="_blank" rel="noopener">Open Layout A</a>
+          </article>
+
+          <article class="proto">
+            <p class="opt-tag">Layout B</p>
+            <h3>Standalone Treatment</h3>
+            <p>
+              A focused, three-panel version of the same section in a lighter
+              teal-and-peach palette, shown on its own.
+            </p>
+            <div class="spacer"></div>
+            <a class="btn" href="../design-lab/find-us-lab.html" target="_blank" rel="noopener">Open Layout B</a>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      // Each "Choose this option" button posts the pick to FormSubmit, which
+      // forwards it to Dennis by email. The client's own email app never opens.
+      (function () {
+        var TO = "mammoth.dennis@gmail.com";
+        var ENDPOINT = "https://formsubmit.co/" + TO;
+
+        function hidden(form, name, value) {
+          var i = document.createElement("input");
+          i.type = "hidden";
+          i.name = name;
+          i.value = value;
+          form.appendChild(i);
+        }
+
+        document.querySelectorAll(".hero-mock").forEach(function (card) {
+          var tag = card.querySelector(".opt-tag");
+          var viewFull = card.querySelector(".view-full");
+          if (!tag || !viewFull) return;
+          var label = tag.textContent.replace(/\s+/g, " ").trim();
+
+          var actions = document.createElement("div");
+          actions.className = "caption-actions";
+          viewFull.parentNode.insertBefore(actions, viewFull);
+
+          var form = document.createElement("form");
+          form.method = "POST";
+          form.action = ENDPOINT;
+          hidden(form, "Design pick", label);
+          hidden(form, "_subject", "Design pick: " + label);
+          hidden(form, "_captcha", "false");
+          hidden(form, "_template", "table");
+          // Return the client to this page with a success banner, on any domain.
+          hidden(
+            form,
+            "_next",
+            location.origin + location.pathname + "?sent=" + encodeURIComponent(label)
+          );
+
+          var btn = document.createElement("button");
+          btn.type = "submit";
+          btn.className = "choose-btn";
+          btn.textContent = "Choose this option";
+          form.appendChild(btn);
+          // Guard against a double-click sending twice.
+          form.addEventListener("submit", function () {
+            btn.disabled = true;
+            btn.textContent = "Sending…";
+          });
+
+          actions.appendChild(form);
+          actions.appendChild(viewFull);
+        });
+
+        // Show a confirmation after FormSubmit redirects back here.
+        var sent = new URLSearchParams(location.search).get("sent");
+        if (sent) {
+          var howto = document.querySelector(".howto");
+          if (howto) {
+            var note = document.createElement("p");
+            note.className = "sent-note";
+            note.textContent =
+              "✓ Thanks — your pick (" + sent + ") was sent to Dennis.";
+            howto.insertBefore(note, howto.firstChild);
+          }
+        }
+      })();
+    </script>
+
+    <footer>
+      <p>
+        Questions or ready to choose? Email
+        <a href="mailto:mammoth.dennis@gmail.com">mammoth.dennis@gmail.com</a>.
+      </p>
+    </footer>
+  </body>
+</html>
